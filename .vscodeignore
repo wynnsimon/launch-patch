@@ -1,0 +1,7 @@
+.gitignore
+.vscode/**
+src/**
+tsconfig.json
+dist/test/**
+**/*.map
+*.vsix

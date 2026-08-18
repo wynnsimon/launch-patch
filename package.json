@@ -1,0 +1,79 @@
+{
+  "name": "launch-patch",
+  "displayName": "LaunchPatch",
+  "description": "快速批量修改已标记 VS Code 启动配置中的 hostName、port 或其他字段。",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#071B4A",
+    "theme": "dark"
+  },
+  "keywords": [
+    "launch.json",
+    "debug",
+    "configuration",
+    "batch edit",
+    "remote debug"
+  ],
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onCommand:launchPatch.updateFields"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "launchPatch.updateFields",
+        "title": "批量更新启动配置",
+        "category": "LaunchPatch"
+      }
+    ],
+    "configuration": {
+      "title": "LaunchPatch",
+      "properties": {
+        "launchPatch.presentationGroup": {
+          "type": "string",
+          "default": "launch-patch",
+          "minLength": 1,
+          "scope": "resource",
+          "markdownDescription": "用于识别需要批量修改的启动配置 `presentation.group` 值。"
+        },
+        "launchPatch.keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": [
+            "hostName"
+          ],
+          "minItems": 1,
+          "uniqueItems": true,
+          "scope": "resource",
+          "markdownDescription": "运行命令时依次询问并批量修改的启动配置键，例如 `hostName`、`port`。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "npm run compile && node --test dist/test/*.test.js",
+    "package": "npm run test && vsce package --allow-missing-repository"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.1.2",
+    "@types/vscode": "1.96.0",
+    "@vscode/vsce": "2.24.0",
+    "typescript": "7.0.2"
+  }
+}
